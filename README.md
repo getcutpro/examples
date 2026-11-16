@@ -1,5 +1,7 @@
 # Cut.Pro API examples: Seedance, Wan, Nano Banana and Gemini TTS in curl, Node, Python, Next.js and n8n
 
+[![CI](https://github.com/getcutpro/examples/actions/workflows/ci.yml/badge.svg)](https://github.com/getcutpro/examples/actions/workflows/ci.yml)
+
 Copy-paste examples for the [Cut.Pro](https://cut.pro) generation API: one key for video, image and voice models (Seedance 2.5, Wan 3, Kling O3, Veo 3.1, Gemini Omni Flash, Nano Banana Pro, Seedream 5, Qwen Image, GPT Image, Grok Imagine, MiniMax and Gemini TTS voices). Priced per second of video, per image or per 1,000 characters of voice, in reais and dollars: see the [live price list](https://cut.pro/en/models). Pay with Pix or card; companies get an invoice.
 
 ## Setup
