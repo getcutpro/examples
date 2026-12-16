@@ -7,10 +7,7 @@
 			"name": "Start",
 			"type": "n8n-nodes-base.manualTrigger",
 			"typeVersion": 1,
-			"position": [
-				0,
-				200
-			]
+			"position": [0, 200]
 		},
 		{
 			"parameters": {
@@ -22,10 +19,7 @@
 			"name": "Request",
 			"type": "n8n-nodes-base.set",
 			"typeVersion": 3.4,
-			"position": [
-				220,
-				200
-			]
+			"position": [220, 200]
 		},
 		{
 			"parameters": {
@@ -42,10 +36,7 @@
 			"name": "Quote",
 			"type": "n8n-nodes-base.httpRequest",
 			"typeVersion": 4.2,
-			"position": [
-				440,
-				200
-			],
+			"position": [440, 200],
 			"credentials": {
 				"httpHeaderAuth": {
 					"id": "",
@@ -79,10 +70,7 @@
 			"name": "Generate",
 			"type": "n8n-nodes-base.httpRequest",
 			"typeVersion": 4.2,
-			"position": [
-				660,
-				200
-			],
+			"position": [660, 200],
 			"credentials": {
 				"httpHeaderAuth": {
 					"id": "",
@@ -117,10 +105,7 @@
 			"name": "Still processing?",
 			"type": "n8n-nodes-base.if",
 			"typeVersion": 2,
-			"position": [
-				880,
-				200
-			]
+			"position": [880, 200]
 		},
 		{
 			"parameters": {
@@ -144,10 +129,7 @@
 			"name": "Wait for it",
 			"type": "n8n-nodes-base.httpRequest",
 			"typeVersion": 4.2,
-			"position": [
-				1100,
-				100
-			],
+			"position": [1100, 100],
 			"credentials": {
 				"httpHeaderAuth": {
 					"id": "",
@@ -165,10 +147,7 @@
 			"name": "Result",
 			"type": "n8n-nodes-base.set",
 			"typeVersion": 3.4,
-			"position": [
-				1100,
-				300
-			]
+			"position": [1100, 300]
 		}
 	],
 	"connections": {

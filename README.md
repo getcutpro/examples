@@ -16,12 +16,12 @@ Every example follows the same three steps: get the exact price (`POST /generati
 
 ## The four examples
 
-| Example | Model | Request body |
-|---|---|---|
-| Text to video | [Seedance 2.5](https://cut.pro/en/models/seedance-2-5) | [`requests/seedance-2.5-text-to-video.json`](requests/seedance-2.5-text-to-video.json) |
-| Image to video | [Wan 3](https://cut.pro/en/models/wan-3) | [`requests/wan-3-image-to-video.json`](requests/wan-3-image-to-video.json) |
-| Image with references | [Nano Banana Pro](https://cut.pro/en/models/nano-banana-pro) | [`requests/nano-banana-pro-references.json`](requests/nano-banana-pro-references.json) |
-| Voice in Portuguese | [Gemini 3.1 Flash TTS](https://cut.pro/en/models/gemini-3-1-flash-tts) | [`requests/gemini-tts-portuguese.json`](requests/gemini-tts-portuguese.json) |
+| Example               | Model                                                                  | Request body                                                                           |
+| --------------------- | ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Text to video         | [Seedance 2.5](https://cut.pro/en/models/seedance-2-5)                 | [`requests/seedance-2.5-text-to-video.json`](requests/seedance-2.5-text-to-video.json) |
+| Image to video        | [Wan 3](https://cut.pro/en/models/wan-3)                               | [`requests/wan-3-image-to-video.json`](requests/wan-3-image-to-video.json)             |
+| Image with references | [Nano Banana Pro](https://cut.pro/en/models/nano-banana-pro)           | [`requests/nano-banana-pro-references.json`](requests/nano-banana-pro-references.json) |
+| Voice in Portuguese   | [Gemini 3.1 Flash TTS](https://cut.pro/en/models/gemini-3-1-flash-tts) | [`requests/gemini-tts-portuguese.json`](requests/gemini-tts-portuguese.json)           |
 
 Seedance 2.5 text to video, the body every language below sends:
 
@@ -66,12 +66,12 @@ node node/fetch/generate.mjs requests/wan-3-image-to-video.json
 
 With [`@cutpro/sdk`](https://github.com/getcutpro/sdk-js) (`cd node && npm install`):
 
-| File | |
-|---|---|
-| [`node/sdk/seedance-text-to-video.mjs`](node/sdk/seedance-text-to-video.mjs) | Seedance 2.5 text to video |
-| [`node/sdk/wan-image-to-video.mjs`](node/sdk/wan-image-to-video.mjs) | Wan 3 image to video |
+| File                                                                         |                                                                    |
+| ---------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| [`node/sdk/seedance-text-to-video.mjs`](node/sdk/seedance-text-to-video.mjs) | Seedance 2.5 text to video                                         |
+| [`node/sdk/wan-image-to-video.mjs`](node/sdk/wan-image-to-video.mjs)         | Wan 3 image to video                                               |
 | [`node/sdk/nano-banana-references.mjs`](node/sdk/nano-banana-references.mjs) | Nano Banana Pro with two reference images, showing the price first |
-| [`node/sdk/gemini-tts-portuguese.mjs`](node/sdk/gemini-tts-portuguese.mjs) | Lists the voices, reads Portuguese text and saves `voice.mp3` |
+| [`node/sdk/gemini-tts-portuguese.mjs`](node/sdk/gemini-tts-portuguese.mjs)   | Lists the voices, reads Portuguese text and saves `voice.mp3`      |
 
 ```js
 import { CutPro } from "@cutpro/sdk";
@@ -114,17 +114,17 @@ In n8n: **Workflows > Import from File**, then pick the credential on each Cut.P
 
 Every error is `{ "code": "...", "extra": { ... } }`. The ones you will meet first:
 
-| Code | What to do |
-|---|---|
-| `INSUFFICIENT_CREDITS` | Top up at `extra.top_up_url`. |
-| `PRICE_CHANGED` | The price moved since the quote; nothing was charged. The new total is in `extra.credits`. |
-| `SECONDS_INVALID`, `RESOLUTION_INVALID`, `RATIO_INVALID` | The model takes the values in `extra.allowed`. |
-| `VOICE_INVALID` | Pick a voice from `GET /models?id=<model>` (`voices[].id`). |
-| `TOO_MANY_RUNNING` | Wait for one of your generations to end. |
+| Code                                                     | What to do                                                                                 |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `INSUFFICIENT_CREDITS`                                   | Top up at `extra.top_up_url`.                                                              |
+| `PRICE_CHANGED`                                          | The price moved since the quote; nothing was charged. The new total is in `extra.credits`. |
+| `SECONDS_INVALID`, `RESOLUTION_INVALID`, `RATIO_INVALID` | The model takes the values in `extra.allowed`.                                             |
+| `VOICE_INVALID`                                          | Pick a voice from `GET /models?id=<model>` (`voices[].id`).                                |
+| `TOO_MANY_RUNNING`                                       | Wait for one of your generations to end.                                                   |
 
 A generation that ends `failed` has the reason in `error_code` and its credits come back on their own. Full list in the [error catalog](https://cut.pro/docs/en/errors).
 
-The sample images are from Wikimedia Commons: [Coffee mug](https://commons.wikimedia.org/wiki/File:Coffee_mug.jpg) and [Coffee table by a wooden wall](https://commons.wikimedia.org/wiki/File:Coffee_table_by_a_wooden_wall_(Unsplash).jpg).
+The sample images are from Wikimedia Commons: [Coffee mug](https://commons.wikimedia.org/wiki/File:Coffee_mug.jpg) and [Coffee table by a wooden wall](<https://commons.wikimedia.org/wiki/File:Coffee_table_by_a_wooden_wall_(Unsplash).jpg>).
 
 ## Em português
 

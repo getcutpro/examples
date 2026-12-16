@@ -7,10 +7,7 @@
 			"name": "Start",
 			"type": "n8n-nodes-base.manualTrigger",
 			"typeVersion": 1,
-			"position": [
-				0,
-				200
-			]
+			"position": [0, 200]
 		},
 		{
 			"parameters": {
@@ -30,10 +27,7 @@
 			"name": "Seedance 2.5 text to video",
 			"type": "n8n-nodes-cutpro.cutPro",
 			"typeVersion": 1,
-			"position": [
-				260,
-				0
-			],
+			"position": [260, 0],
 			"credentials": {
 				"cutProApi": {
 					"id": "",
@@ -51,9 +45,7 @@
 				"seconds": 5,
 				"resolution": "720p",
 				"aspectRatio": "16:9",
-				"imageUrls": [
-					"https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Coffee_mug.jpg/1280px-Coffee_mug.jpg"
-				],
+				"imageUrls": ["https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Coffee_mug.jpg/1280px-Coffee_mug.jpg"],
 				"waitForCompletion": true,
 				"timeoutMinutes": 10,
 				"additionalFields": {
@@ -64,10 +56,7 @@
 			"name": "Wan 3 image to video",
 			"type": "n8n-nodes-cutpro.cutPro",
 			"typeVersion": 1,
-			"position": [
-				260,
-				140
-			],
+			"position": [260, 140],
 			"credentials": {
 				"cutProApi": {
 					"id": "",
@@ -97,10 +86,7 @@
 			"name": "Nano Banana Pro with references",
 			"type": "n8n-nodes-cutpro.cutPro",
 			"typeVersion": 1,
-			"position": [
-				260,
-				280
-			],
+			"position": [260, 280],
 			"credentials": {
 				"cutProApi": {
 					"id": "",
@@ -124,10 +110,7 @@
 			"name": "Gemini TTS in Portuguese",
 			"type": "n8n-nodes-cutpro.cutPro",
 			"typeVersion": 1,
-			"position": [
-				260,
-				420
-			],
+			"position": [260, 420],
 			"credentials": {
 				"cutProApi": {
 					"id": "",
