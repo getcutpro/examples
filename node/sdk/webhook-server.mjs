@@ -1,5 +1,5 @@
 // Create the webhook once, with your public address, and keep the secret it answers:
-// npx @cutpro/sdk create-webhook --url https://example.com/webhooks/cutpro --events submission.completed --events render.completed
+// cutpro create-webhook --url https://example.com/webhooks/cutpro --events submission.completed --events render.completed
 import { createServer } from "node:http";
 import { text } from "node:stream/consumers";
 import { verifyWebhook } from "@cutpro/sdk";

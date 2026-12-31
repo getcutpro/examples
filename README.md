@@ -123,13 +123,17 @@ The same key runs the whole [API](https://cut.pro/docs/reference), one method pe
 
 ## Terminal
 
-`@cutpro/sdk` comes with a `cutpro` command that has every route:
+The [`cutpro` command](https://github.com/getcutpro/cli) has every route:
 
 ```bash
-npx @cutpro/sdk login
-npx @cutpro/sdk upload podcast.mp4
-npx @cutpro/sdk list-posts --limit 5
-npx @cutpro/sdk generate "A golden retriever surfing a wave at sunset" --model bytedance/seedance-2.5 --seconds 5 --output dog.mp4
+curl -fsSL https://raw.githubusercontent.com/getcutpro/cli/main/install.sh | sh
+```
+
+```bash
+cutpro login
+cutpro upload podcast.mp4
+cutpro list-posts --limit 5
+cutpro generate "A golden retriever surfing a wave at sunset" --model bytedance/seedance-2.5 --seconds 5 --output dog.mp4
 ```
 
 ## Errors

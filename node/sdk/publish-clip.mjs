@@ -18,4 +18,4 @@ const post = await cutpro.api.createPost({
 	],
 	scheduled_at: new Date(Date.now() + 60 * 60_000).toISOString(),
 });
-console.log(`Post ${post.id} goes out at ${post.scheduled_at}. Cancel it with: npx @cutpro/sdk cancel-post ${post.id}`);
+console.log(`Post ${post.id} goes out at ${post.scheduled_at}. Cancel it with: cutpro cancel-post ${post.id}`);
