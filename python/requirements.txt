@@ -1,2 +1,2 @@
-cutpro>=0.3.0
+cutpro>=0.4.0
 requests>=2.31

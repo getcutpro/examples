@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/getcutpro/examples/actions/workflows/ci.yml/badge.svg)](https://github.com/getcutpro/examples/actions/workflows/ci.yml)
 
-Copy-paste examples for the [Cut.Pro](https://cut.pro) generation API: one key for video, image and voice models (Seedance 2.5, Wan 3, Kling O3, Veo 3.1, Gemini Omni Flash, Nano Banana Pro, Seedream 5, Qwen Image, GPT Image, Grok Imagine, MiniMax and Gemini TTS voices). Priced per second of video, per image or per 1,000 characters of voice, in reais and dollars: see the [live price list](https://cut.pro/en/models). Pay with Pix or card; companies get an invoice.
+Copy-paste examples for the [Cut.Pro](https://cut.pro) API. Generate, clip, publish and chat with one key. It covers video, image and voice models (Seedance 2.5, Wan 3, Kling O3, Veo 3.1, Gemini Omni Flash, Nano Banana Pro, Seedream 5, Qwen Image, GPT Image, Grok Imagine, MiniMax and Gemini TTS voices). Priced per second of video, per image or per 1,000 characters of voice, in reais and dollars: see the [live price list](https://cut.pro/en/models). Pay with Pix or card; companies get an invoice.
 
 ## Setup
 
@@ -12,9 +12,9 @@ Create a key at [cut.pro/studio/me/api-keys](https://cut.pro/studio/me/api-keys)
 export CUTPRO_API_KEY="paste_your_key_here"
 ```
 
-Every example follows the same three steps: get the exact price (`POST /generations/quote`, free), generate with that price (`POST /generations` with `credits`), and wait for the file (`GET /generations/{id}?wait=60`, or a webhook).
+Every generation follows the same three steps: get the exact price (`POST /generations/quote`, free), generate with that price (`POST /generations` with `credits`), and wait for the file (`GET /generations/{id}?wait=60`, or a webhook).
 
-## The four examples
+## Generation
 
 | Example               | Model                                                                  | Request body                                                                           |
 | --------------------- | ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
@@ -109,6 +109,28 @@ print(video["output"]["url"])
 - [`n8n/http-request-workflow.json`](n8n/http-request-workflow.json): Seedance 2.5 with the built-in HTTP Request node only, for n8n Cloud or any instance without community nodes. Create a **Header Auth** credential with name `X-Api-Key` and your key as the value.
 
 In n8n: **Workflows > Import from File**, then pick the credential on each Cut.Pro or HTTP Request node.
+
+## Clips, posts, webhooks and chat
+
+The same key runs the whole [API](https://cut.pro/docs/reference), one method per route in both SDKs:
+
+| Example                                                       | Node                                                  | Python                                                |
+| ------------------------------------------------------------- | ----------------------------------------------------- | ----------------------------------------------------- |
+| Clip a long video: price, submission, best clips              | [`clip-long-video.mjs`](node/sdk/clip-long-video.mjs) | [`clip_long_video.py`](python/sdk/clip_long_video.py) |
+| Schedule a clip on YouTube                                    | [`publish-clip.mjs`](node/sdk/publish-clip.mjs)       | [`publish_clip.py`](python/sdk/publish_clip.py)       |
+| Receive webhooks: check the signature, answer, ignore repeats | [`webhook-server.mjs`](node/sdk/webhook-server.mjs)   | [`webhook_server.py`](python/sdk/webhook_server.py)   |
+| Stream a chat answer                                          | [`chat-stream.mjs`](node/sdk/chat-stream.mjs)         | [`chat_stream.py`](python/sdk/chat_stream.py)         |
+
+## Terminal
+
+`@cutpro/sdk` comes with a `cutpro` command that has every route:
+
+```bash
+npx @cutpro/sdk login
+npx @cutpro/sdk upload podcast.mp4
+npx @cutpro/sdk list-posts --limit 5
+npx @cutpro/sdk generate "A golden retriever surfing a wave at sunset" --model bytedance/seedance-2.5 --seconds 5 --output dog.mp4
+```
 
 ## Errors
 
