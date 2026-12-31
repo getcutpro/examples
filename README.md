@@ -126,7 +126,7 @@ The same key runs the whole [API](https://cut.pro/docs/reference), one method pe
 The [`cutpro` command](https://github.com/getcutpro/cli) has every route:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/getcutpro/cli/main/install.sh | sh
+npm install -g @cutpro/cli
 ```
 
 ```bash
